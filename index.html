@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小鎧學習天地</title>
+
+
+    <!-- Font Awesome Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+
+    <style>
+        /* CSS 樣式區域 */
+       
+        :root {
+            --sidebar-bg: #1e1e2d;
+            --sidebar-width-open: 250px;
+            --sidebar-width-closed: 70px;
+            --text-color: #f1f1f1;
+            --active-color: #8c7ae6;
+            --hover-color: #3f3f5a;
+            --main-bg: #f0f0f5;
+        }
+
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--main-bg);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+
+        /* 側邊欄樣式 */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: var(--sidebar-width-open);
+            background: var(--sidebar-bg);
+            color: var(--text-color);
+            transition: width 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+
+        .sidebar.closed {
+            width: var(--sidebar-width-closed);
+        }
+
+
+        .sidebar header {
+            padding: 15px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--text-color);
+        }
+
+
+        .user-name {
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: opacity 0.3s ease;
+        }
+
+
+        .sidebar.closed .user-name {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 18px;
+            padding: 5px;
+            border-radius: 50%;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+
+        .toggle-btn:hover {
+            background: var(--hover-color);
+        }
+
+
+        .sidebar.closed .toggle-btn .fa-chevron-left {
+            transform: rotate(180deg);
+        }
+
+
+        .main-menu, .bottom-menu {
+            list-style: none;
+            padding: 10px 0;
+        }
+
+
+        .main-menu { flex-grow: 1; }
+
+
+        .main-menu li a, .bottom-menu li a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: background 0.3s ease;
+            border-radius: 8px;
+            margin: 5px 10px;
+        }
+
+
+        .main-menu li a:hover, .bottom-menu li a:hover {
+            background: var(--hover-color);
+        }
+
+
+        .main-menu li a.active {
+            background: linear-gradient(90deg, #8c7ae6, #5352ed);
+        }
+
+
+        .main-menu li a i, .bottom-menu li a i {
+            font-size: 20px;
+            width: 30px;
+            text-align: center;
+        }
+
+
+        .nav-text {
+            margin-left: 15px;
+            white-space: nowrap;
+            transition: opacity 0.3s ease;
+        }
+
+
+        .sidebar.closed .nav-text {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+
+        /* 內容區 */
+        .content {
+            margin-left: var(--sidebar-width-open);
+            transition: margin-left 0.3s ease;
+            width: 100%;
+        }
+
+
+        .sidebar.closed ~ .content {
+            margin-left: var(--sidebar-width-closed);
+        }
+
+
+        /* Banner */
+        .banner-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+
+        .banner-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        .main-content-area {
+            padding: 20px;
+        }
+
+
+        /* RWD */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: var(--sidebar-width-closed);
+            }
+            .content {
+                margin-left: var(--sidebar-width-closed);
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <div class="sidebar open">
+        <header>
+            <div class="profile-info">
+                <div class="logo">
+                    <img src="Q.png" alt="用戶頭像">
+                </div>
+                <span class="user-name">小鎧</span>
+            </div>
+
+
+            <button class="toggle-btn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </header>
+
+
+        <nav class="main-menu">
+            <ul>
+                <li><a href="#"><i class="fas fa-th-large"></i><span class="nav-text">儀表板</span></a></li>
+                <li><a href="#"><i class="fas fa-calendar-alt"></i><span class="nav-text">日曆</span></a></li>
+                <li><a href="#" class="active"><i class="fas fa-bell"></i><span class="nav-text">通知</span></a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i><span class="nav-text">分析</span></a></li>
+                <li><a href="#"><i class="fas fa-bookmark"></i><span class="nav-text">書籤</span></a></li>
+                <li><a href="#"><i class="fas fa-cog"></i><span class="nav-text">設定</span></a></li>
+            </ul>
+        </nav>
+
+
+        <div class="bottom-menu">
+            <ul>
+                <li><a href="#"><i class="fas fa-user"></i><span class="nav-text">個人資料</span></a></li>
+                <li><a href="#"><i class="fas fa-sign-out-alt"></i><span class="nav-text">登出</span></a></li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div class="content">
+       
+        <div class="banner-container">
+            <img src="banner.png" alt="小鎧學習天地">
+        </div>
+
+
+        <div class="main-content-area">
+            <h2>歡迎來到小鎧學習天地！</h2>
+            <p>這裡是你的主頁內容區域。</p>
+
+
+            <hr style="margin: 20px 0;">
+
+
+            <h3>🔗 超連結示範</h3>
+
+
+            <p><a href="https://www.google.com">前往 Google</a></p>
+            <p><a href="about.html">關於我們</a></p>
+            <p><a href="https://www.youtube.com" target="_blank">前往 YouTube（新視窗）</a></p>
+
+
+            <!-- ★ 加入你要求的本機檔案超連結 -->
+            <p><a href="file:///C:/Users/User/Desktop/html/2.html" target="_blank">開啟本機 2.html</a></p>
+        </div>
+    </div>
+
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.toggle-btn');
+
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('closed');
+            sidebar.classList.toggle('open');
+        });
+    </script>
+
+
+</body>
+</html>
+
+
